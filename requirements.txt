@@ -99,7 +99,6 @@ smmap==5.0.3
 SQLAlchemy==2.1.5
 sqlparse==0.6.0
 starlette==1.9.0
-streamlit==1.66.0
 threadpoolctl==3.7.0
 typing-inspection==0.4.4
 typing_extensions==4.16.0

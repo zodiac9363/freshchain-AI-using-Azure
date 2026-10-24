@@ -12,8 +12,8 @@
         "fn": 49,
         "tp": 750
       },
-      "latency_ms_per_sample": 0.0019,
-      "training_time_sec": 0.0484
+      "latency_ms_per_sample": 0.0026,
+      "training_time_sec": 0.0945
     },
     "Random_Forest": {
       "accuracy": 0.9988,
@@ -27,8 +27,8 @@
         "fn": 1,
         "tp": 798
       },
-      "latency_ms_per_sample": 0.0184,
-      "training_time_sec": 0.205
+      "latency_ms_per_sample": 0.0263,
+      "training_time_sec": 0.2693
     },
     "Gradient_Boosting": {
       "accuracy": 0.997,
@@ -42,8 +42,8 @@
         "fn": 2,
         "tp": 797
       },
-      "latency_ms_per_sample": 0.0036,
-      "training_time_sec": 1.1361
+      "latency_ms_per_sample": 0.0043,
+      "training_time_sec": 1.2057
     }
   },
   "champion_model": "Random_Forest",
@@ -59,7 +59,7 @@
       "fn": 0,
       "tp": 800
     },
-    "latency_ms_per_sample": 0.0185
+    "latency_ms_per_sample": 0.0176
   },
   "features_used": {
     "numeric": [

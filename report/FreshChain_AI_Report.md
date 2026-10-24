@@ -24,12 +24,11 @@ Global agricultural supply chains suffer massive economic and nutritional shrink
 |                                • freshchain-analytics  (Gold)   -> • Leakage-Safe Stratified Splits     |
 |                                                                                |                        |
 |                                                                                v                        |
-|  [ Streamlit UI Dashboard ]    [ Serverless API / Functions ]      [ Managed ML & MLflow Registry ]     |
-|  1. Executive Overview      <- • FastAPI / Azure Func v2        <- • Logistic Reg vs RF vs GBDT         |
-|  2. Batch Inspection           • Urgency Engine: U in [0, 100]     • MLflow Run Lineage Tracking        |
-|  3. Priority Queue             • Financial Exposure: VaR in $      • Champion: Random Forest (1.00 AUC) |
-|  4. FAO Loss Analytics         • Sub-millisecond Inference SLA     • Joblib Artifact Bundle Serialization|
-|  5. ML Model Evaluation                                                                                 |
+|  [ Cloud ML Studio & BI ]      [ Serverless API / Functions ]      [ Managed ML & MLflow Registry ]     |
+|  • Azure ML Studio Jobs     <- • FastAPI / Azure Func v2        <- • Logistic Reg vs RF vs GBDT         |
+|  • Cloud Artifact Heatmaps     • Urgency Engine: U in [0, 100]     • MLflow Run Lineage Tracking        |
+|  • ROC & Comparison Plots      • Financial Exposure: VaR in $      • Champion: Random Forest (1.00 AUC) |
+|  • Interactive Cloud Notebook  • Sub-millisecond Inference SLA     • Joblib Artifact Bundle Serialization|
 +---------------------------------------------------------------------------------------------------------+
 ```
 
@@ -45,7 +44,7 @@ Produce warehouses manage thousands of kilograms of perishables across distribut
 2. **Leakage-Safe Machine Learning Baseline**: Build and compare candidate models (Logistic Regression, Random Forest, Gradient Boosting) using rigorous cross-validation and held-out test verification, prioritizing spoilage recall to avoid false negatives.
 3. **Multi-Variable Urgency Prioritization ($U$)**: Formulate and validate an empirical decision equation combining model spoilage probability ($P_s$) and environmental stress factors ($S_T, S_{\text{CO}_2}, S_H$) into an operational triage score.
 4. **Cloud-Native Architecture**: Structure data lake storage according to the Medallion architecture (Azure Blob Storage), deploy a serverless prediction API (Azure Functions v2 / FastAPI), containerize the platform (Docker), and implement automated continuous integration (GitHub Actions).
-5. **Interactive Operational Intelligence**: Deliver a 5-page Streamlit analytics dashboard presenting live chamber telemetry, batch evaluation, dispatch queue management, FAO loss benchmarks, and model audit records.
+5. **Interactive Operational Intelligence**: Deliver cloud-native analytics through Azure Machine Learning Studio, an interactive Jupyter Notebook, and an OpenAPI Swagger interface presenting live chamber telemetry, batch evaluation, dispatch queue management, FAO loss benchmarks, and model audit records.
 
 ---
 
@@ -119,7 +118,7 @@ flowchart TD
     end
 
     subgraph CLIENTS ["Presentation & Automated Operations"]
-        D1["Streamlit 5-Page Dashboard\nOverview, Inspection, Queue, FAO, ML"]
+        D1["Azure ML Studio & Cloud Notebook\nJobs, Metrics, Heatmaps, ROC, Triage"]
         D2["Docker Containerization\nMulti-Stage Production Build"]
         D3["GitHub Actions CI/CD\nLint, Test, Docker Build, Verify"]
     end
@@ -265,22 +264,24 @@ FreshChain AI implements a multi-container data lake structure:
 
 ---
 
-## 7. Interactive Analytics Dashboard Architecture
+## 7. Interactive Cloud Analytics & Azure ML Studio Visualizations
 
-The FreshChain AI user interface is implemented as a 5-page enterprise Streamlit dashboard featuring custom dark glassmorphic styling, responsive Plotly visualizations, and zero sample-prediction deception:
+The FreshChain AI analytics interface is rendered directly inside **Microsoft Azure Machine Learning Studio** (`ml.azure.com`) and an interactive analytical notebook (`notebooks/FreshChain_AI_Cloud_ML.ipynb`):
 
 ```
-app/
-├── main.py                          # Page 1: Executive Overview & System Telemetry
-├── components/
-│   ├── styles.py                    # Design System Tokens, CSS & Plotly Dark Theme
-│   └── header.py                    # Telemetry Status Bar & Live Cloud Badge
-└── pages/
-    ├── 1_Batch_Inspection.py         # Page 2: Single-Batch Quality Testing & Scenarios
-    ├── 2_Priority_Queue.py          # Page 3: Warehouse Inventory Queue & CSV Export
-    ├── 3_FAO_Loss_Analytics.py      # Page 4: Macro Supply Chain & Food Loss Analytics
-    └── 4_ML_Evaluation.py           # Page 5: MLflow Benchmark & Held-Out Test Audit
+Azure ML Studio (Workspace: freshchain-mlw)
+├── Jobs / Experiments
+│   ├── FreshChain_Random_Forest      (Champion Run: Accuracy 99.94%, Recall 100.0%)
+│   ├── FreshChain_Gradient_Boosting  (Candidate Run: Accuracy 99.70%)
+│   └── FreshChain_Logistic_Regression(Baseline Run: Accuracy 91.69%)
+├── Outputs + logs / evaluation_plots
+│   ├── confusion_matrix.png          (Interactive high-resolution confusion matrix)
+│   ├── roc_curve.png                 (ROC curve with AUC = 1.0000)
+│   └── model_comparison.png          (Grouped bar chart comparing validation metrics)
+└── Models / Registry
+    └── FreshChain-Produce-Quality-RF (Versioned cloud model artifact)
 ```
+
 
 ### 7.1 Page 1: Executive Overview
 - Displays active IoT ingestion count ($10,984$ validated records), chamber spoilage rate ($48.5\%$), and cloud storage container status.
@@ -324,7 +325,7 @@ A critical requirement of academic and student cloud engineering is preventing a
 | **Model Serving Engine** | Azure ML Managed Online Endpoint (`Standard_DS3_v2`) | Azure Functions v2 Python (Consumption Plan) | $\$124.10$ / mo | **$0.00** / mo | First 1,000,000 executions/month are free under Azure Consumption. |
 | **Data Lake Storage** | Azure Data Lake Storage Gen2 (Premium Hot Tier) | Azure Blob Storage (LRS Hot Tier, $<15\text{ MB}$) | $\$18.50$ / mo | **$0.00** / mo | Azure for Students includes 5 GB of LRS Blob Storage free. |
 | **Experiment Tracking** | Azure ML Managed Compute Instance (`Standard_DS2_v2`) | Local/Containerized MLflow SQLite Tracking Store | $\$43.80$ / mo | **$0.00** / mo | Zero-compute idle spend; runs locally during dev and inside CI/CD runner. |
-| **Analytics Dashboard** | Azure App Service Plan (`B2` Basic Linux) | Containerized Streamlit on Azure Container Apps / Local | $\$54.75$ / mo | **$0.00 – $0.45** / mo | Azure Container Apps includes 180,000 vCPU-seconds free per month. |
+| **Analytics Interface** | Azure App Service Plan (`B2` Basic Linux) | Cloud ML Studio & Serverless Containerized API | $\$54.75$ / mo | **$0.00** / mo | Azure Container Apps includes 180,000 vCPU-seconds free per month. |
 | **Total Monthly Spend** | Continuous Cloud Burn Rate | Optimized Zero-Idle Serverless | **$241.15 / mo** | **$0.00 / mo** | **Zero credit exhaustion; 100% sustainable.** |
 
 ---
@@ -395,13 +396,11 @@ curl -X POST "http://127.0.0.1:8000/api/predict" \
      -d '{"fruit": "Tomato", "temperature_c": 24.5, "humidity_pct": 92.0, "light_lux": 15.0, "co2_ppm": 410.0}'
 
 # -------------------------------------------------------------
-# STEP 6: Launch Enterprise Streamlit Analytics Dashboard
+# STEP 6: Inspect Cloud Visualizations in Azure ML Studio
 # -------------------------------------------------------------
-.\.venv\Scripts\streamlit run app/main.py --server.port 8501
-# Opens 5-page dashboard at http://localhost:8501:
-#   • Page 1: Executive Overview & Live Telemetry
-#   • Page 2: Single-Batch Inspection & Scenario Simulation
-#   • Page 3: Warehouse Triage Priority Queue & CSV Export
-#   • Page 4: Global FAO Food Loss Analytics
-#   • Page 5: ML Benchmark Evaluation & Held-Out Test Audit
+# Open https://ml.azure.com in your web browser:
+#   • Navigate to: Jobs > freshchain-produce-quality-classification
+#   • View Metrics: Accuracy, Spoilage Precision, Recall (100%), F1, ROC-AUC
+#   • View Artifacts: Outputs + logs > evaluation_plots > model_comparison.png, confusion_matrix.png
+#   • Interactive Swagger API Docs: http://127.0.0.1:8000/docs
 ```

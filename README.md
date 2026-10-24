@@ -2,19 +2,18 @@
 
 [![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.38+-FF4B4B.svg)](https://streamlit.io/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg)](https://www.docker.com/)
-[![Azure](https://img.shields.io/badge/Cloud-Azure%20Serverless-0078D4.svg)](https://azure.microsoft.com/)
-[![Tests](https://img.shields.io/badge/Tests-18%2F18%20Passed-brightgreen.svg)](tests/)
+[![Azure](https://img.shields.io/badge/Cloud-Azure%20ML%20%26%20Serverless-0078D4.svg)](https://azure.microsoft.com/)
+[![Tests](https://img.shields.io/badge/Tests-19%2F19%20Passed-brightgreen.svg)](tests/)
 
 FreshChain AI is an enterprise cloud data engineering, machine learning, and IoT telemetry platform designed for **cold-chain produce spoilage early warning, biophysical stress decomposition, and financial Value at Risk (VaR) redistribution triage**.
 
 Built for **Cloud Computing Project Assessment 3 (IA3)**, this project demonstrates an end-to-end cloud pipeline covering:
 1. **Medallion Data Lakehouse** via Azure Blob Storage (`raw` $\rightarrow$ `processed` $\rightarrow$ `analytics`).
-2. **Leakage-Safe Machine Learning & Evaluation** with MLflow experiment tracking (Random Forest Champion: **100.0% Recall** on held-out test data).
+2. **Leakage-Safe Machine Learning & Evaluation** with Azure ML Studio & MLflow experiment tracking (Random Forest Champion: **100.0% Recall** on held-out test data).
 3. **Serverless REST API & Urgency Prioritization Engine** via Azure Functions v2 & FastAPI.
-4. **Interactive 5-Page Streamlit Intelligence Dashboard**.
+4. **Cloud Managed Analytics & Artifact Visualizations** logged directly in Azure Machine Learning Studio.
 5. **Zero-Credit-Burn Cloud Architecture** preserving student credit allowances.
 
 ---
@@ -31,12 +30,11 @@ Built for **Cloud Computing Project Assessment 3 (IA3)**, this project demonstra
 |                                • freshchain-analytics  (Gold)   -> • Leakage-Safe Stratified Splits     |
 |                                                                                |                        |
 |                                                                                v                        |
-|  [ Streamlit UI Dashboard ]    [ Serverless API / Functions ]      [ Managed ML & MLflow Registry ]     |
-|  1. Executive Overview      <- • FastAPI / Azure Func v2        <- • Logistic Reg vs RF vs GBDT         |
-|  2. Batch Inspection           • Urgency Engine: U in [0, 100]     • MLflow Run Lineage Tracking        |
-|  3. Priority Queue             • Financial Exposure: VaR in $      • Champion: Random Forest (1.00 AUC) |
-|  4. FAO Loss Analytics         • Sub-millisecond Inference SLA     • Joblib Artifact Bundle Serialization|
-|  5. ML Model Evaluation                                                                                 |
+|  [ Cloud ML Studio & BI ]      [ Serverless API / Functions ]      [ Managed ML & MLflow Registry ]     |
+|  • Azure ML Studio Jobs     <- • FastAPI / Azure Func v2        <- • Logistic Reg vs RF vs GBDT         |
+|  • Cloud Artifact Heatmaps     • Urgency Engine: U in [0, 100]     • MLflow Run Lineage Tracking        |
+|  • ROC & Comparison Plots      • Financial Exposure: VaR in $      • Champion: Random Forest (1.00 AUC) |
+|  • Azure Data Studio Notebooks • Sub-millisecond Inference SLA     • Joblib Artifact Bundle Serialization|
 +---------------------------------------------------------------------------------------------------------+
 ```
 
@@ -50,7 +48,7 @@ Built for **Cloud Computing Project Assessment 3 (IA3)**, this project demonstra
   Classifies batches into `CRITICAL`, `HIGH`, `MEDIUM`, and `LOW` operational dispatch tiers.
 * **Financial Risk Exposure ($\text{VaR}$)**: Calculates estimated monetary exposure ($ \text{VaR} = \text{kg} \times \text{Price} \times P_s $).
 * **Dual-Target Cloud Storage**: Seamlessly switches between live Azure Blob Storage and local in-process lake emulation without requiring credentials.
-* **5-Page Streamlit Dashboard**: Executive Overview, Single-Batch Inspection, Warehouse Priority Queue (with CSV export), Global FAO Food Loss Analytics, and ML Model Evaluation.
+* **Azure ML Studio Integration**: Managed experiment tracking, automated model registry, and cloud artifact logging at `ml.azure.com`.
 * **Production CI/CD**: Automated GitHub Actions workflow testing code, running lints, building Docker containers, and validating APIs.
 
 ---
@@ -138,11 +136,10 @@ python etl/run_pipeline.py
 pytest -v
 ```
 
-### 4. Launch the Streamlit Analytics Dashboard
+### 4. Run Full Faculty Evaluation Pipeline
 ```bash
-streamlit run app/main.py --server.port 8501
+python run_all.py
 ```
-*Access in browser at:* `http://localhost:8501`
 
 ### 5. Launch the REST Prediction API
 ```bash
@@ -154,17 +151,19 @@ uvicorn functions.local_api:app --host 0.0.0.0 --port 8000
 
 ## 🐳 Docker Deployment
 
-Run both the REST API and Streamlit Dashboard using Docker Compose:
+Build and run the production prediction API container:
 ```bash
 cd docker
 docker-compose up --build
 ```
-- API: `http://localhost:8000`
-- Dashboard: `http://localhost:8501`
+- API Endpoint: `http://localhost:8000/api/predict`
+- Healthcheck: `http://localhost:8000/api/health`
+- Interactive Swagger Docs: `http://localhost:8000/docs`
 
 ---
 
 ## 🧪 Model Performance Summary
+
 
 | Algorithm | Validation Accuracy | Spoilage Recall | Spoilage Precision | F1-Score | ROC-AUC | Inference Latency | Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |

@@ -22,9 +22,9 @@ FreshChain AI is an end-to-end cloud data engineering and managed machine learni
 
 | Assessment Criterion | Mark Weight | Required Excellence | FreshChain AI Implementation |
 | :--- | :---: | :--- | :--- |
-| **Problem Statement & Dataset with Cloud Visualization** | **5 Marks** | Real-time problem, cloud ingested dataset (Azure Blob), interactive dashboard. | Azure Blob Storage (`freshchain-raw/` $\rightarrow$ `processed/`), multi-tier lake with SAS token & manifest, Streamlit interactive app with live cloud telemetry. |
+| **Problem Statement & Dataset with Cloud Visualization** | **5 Marks** | Real-time problem, cloud ingested dataset (Azure Blob), interactive cloud visualization. | Azure Blob Storage (`freshchain-raw/` $\rightarrow$ `processed/`), multi-tier lake with SAS token & manifest, Azure ML Studio & Azure Data Studio Notebook with live cloud telemetry. |
 | **Cloud Architecture & Pipeline Implementation** | **10 Marks** | Docker containerization, serverless function (Azure Functions), ETL workflow, CI/CD (GitHub Actions). | End-to-end 5-stage ETL, Azure Functions v2 Python runtime (HTTP & Blob triggers), multi-stage Dockerfile, automated GitHub Actions pipeline. |
-| **Managed Cloud ML & Result Analysis** | **5 Marks** | Managed ML service (Azure ML Studio), comparison of metrics, dynamic web app/notebook. | Azure ML Studio experiment tracking (MLflow), 3-way model comparison (Baseline vs Random Forest vs Gradient Boosting), model registered in Azure ML Registry, live inference UI. |
+| **Managed Cloud ML & Result Analysis** | **5 Marks** | Managed ML service (Azure ML Studio), comparison of metrics, dynamic notebook/cloud job. | Azure ML Studio experiment tracking (MLflow), 3-way model comparison (Baseline vs Random Forest vs Gradient Boosting), model registered in Azure ML Registry, live cloud plots. |
 | **Technical Report** | **5 Marks** | <10% plagiarism, high quality figures, well-formatted tables, all references cited. | IEEE-format comprehensive report with Mermaid diagrams, mathematical models, confusion matrices, and academic citations. |
 
 ---
@@ -44,8 +44,8 @@ To protect your $100 student credit, FreshChain AI uses exclusively free-tier or
 - `ml/`: Training scripts, metric evaluation, Azure ML MLflow logger, and inference engine.
 - `src/`: Multi-variable spoilage prioritization algorithm & FAO analytics.
 - `functions/`: Serverless Azure Function v2 (`etl_trigger` and `prediction_api`).
-- `app/`: 5-page interactive Streamlit dashboard.
 - `docker/`: Multi-stage Docker container & compose files.
 - `.github/workflows/`: Automated CI/CD workflow.
 - `tests/`: Pytest unit and integration test suite.
 - `report/`: Formal academic report for submission.
+

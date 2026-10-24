@@ -35,7 +35,6 @@ COPY etl/ /app/etl/
 COPY ml/ /app/ml/
 COPY src/ /app/src/
 COPY functions/ /app/functions/
-COPY app/ /app/app/
 COPY dataset/ /app/dataset/
 # Copy curated data assets only (azure_blob_emulator and raw replicas excluded)
 COPY data/processed/ /app/data/processed/
@@ -48,7 +47,7 @@ RUN useradd -u 1001 -m freshchain && \
     chown -R freshchain:freshchain /app
 USER freshchain
 
-EXPOSE 8000 8501
+EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD curl -f http://localhost:8000/api/health || exit 1

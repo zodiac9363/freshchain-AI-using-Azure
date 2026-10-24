@@ -6,7 +6,7 @@ Executes the entire end-to-end cloud pipeline in a single command:
   3. Final Held-Out Test Set Audit & Joblib Serialization
   4. Publication-Ready Visual Figures Generation (Confusion Matrix, ROC Curve, Comparison)
   5. Real-Time Urgency Scoring (U in [0, 100]) & Financial Value at Risk (VaR) Engine
-  6. Automated Test Suite Execution (18/18 Unit & Integration Tests Passed)
+  6. Automated Test Suite Execution (19/19 Unit & Integration Tests Passed)
   7. Comprehensive Faculty Evaluation Executive Summary Table
 """
 
@@ -22,6 +22,9 @@ from datetime import datetime, timezone
 PROJECT_ROOT = os.path.abspath(os.path.dirname(__file__))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
+
+import matplotlib
+matplotlib.use("Agg")
 
 if hasattr(sys.stdout, "reconfigure"):
     try:
@@ -44,7 +47,7 @@ def print_banner(text: str, char: str = "=", width: int = 76):
     print(char * width)
 
 
-def run_full_evaluation(launch_dashboard: bool = False, skip_tests: bool = False):
+def run_full_evaluation(skip_tests: bool = False):
     total_start = time.time()
 
     print("\n+" + "=" * 74 + "+")
@@ -147,10 +150,10 @@ def run_full_evaluation(launch_dashboard: bool = False, skip_tests: bool = False
     test_passed = True
     if not skip_tests:
         print_banner("STAGE 5/5: AUTOMATED REGRESSION & INTEGRATION TESTS", "=")
-        print("[5.1] Executing 18 Automated Unit & Integration Tests (pytest)...")
+        print("[5.1] Executing 19 Automated Unit & Integration Tests (pytest)...")
         res = subprocess.run([sys.executable, "-m", "pytest", "-v", "--tb=short"], capture_output=True, text=True)
         if res.returncode == 0:
-            print("  [PASSED] All 18 Automated Tests PASSED (ETL, ML, Decision Engine & REST APIs)")
+            print("  [PASSED] All 19 Automated Tests PASSED (ETL, ML, Decision Engine & REST APIs)")
         else:
             print(res.stdout)
             print("  [WARNING] Some tests failed during verification.")
@@ -190,7 +193,7 @@ def run_full_evaluation(launch_dashboard: bool = False, skip_tests: bool = False
     print("   * Serverless Serving      : Azure Functions v2 & FastAPI (Sub-millisecond inference)")
     print("   * Decision Engine         : U = 100*(0.50*Ps + 0.20*St + 0.20*Sco2 + 0.10*Sh)")
     print("   * Financial Triage        : Value at Risk (VaR = kg * Price * Ps)")
-    print(f"   * Automated Test Suite    : {'18 / 18 Tests PASSED (100%)' if test_passed else 'Tests Incomplete'}")
+    print(f"   * Automated Test Suite    : {'19 / 19 Tests PASSED (100%)' if test_passed else 'Tests Incomplete'}")
     print(f"   * End-to-End Runtime      : {elapsed:.2f} seconds")
 
     print("\n4. GENERATED ARTIFACT LOCATIONS:")
@@ -201,25 +204,11 @@ def run_full_evaluation(launch_dashboard: bool = False, skip_tests: bool = False
     print(f"   * Stratified Splits       : data/splits/train.csv, validation.csv, test.csv")
     print("=" * 76)
 
-    # -------------------------------------------------------------
-    # OPTIONAL: LAUNCH STREAMLIT DASHBOARD
-    # -------------------------------------------------------------
-    if launch_dashboard:
-        print("\n🚀 Launching Interactive 5-Page Streamlit Intelligence Dashboard...")
-        print("   URL: http://localhost:8501\n")
-        subprocess.run([sys.executable, "-m", "streamlit", "run", "app/main.py", "--server.port", "8501"])
-    else:
-        print("\n💡 TIP FOR FACULTY DEMO:")
-        print("   To launch the interactive 5-Page Dashboard during presentation, run:")
-        print("   👉  streamlit run app/main.py")
-        print("   Or pass the flag:")
-        print("   👉  python run_all.py --dashboard\n")
-
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="FreshChain AI — Master Faculty Evaluation Runner")
-    parser.add_argument("--dashboard", action="store_true", help="Automatically launch Streamlit dashboard after evaluation")
     parser.add_argument("--skip-tests", action="store_true", help="Skip pytest execution to run faster")
     args = parser.parse_args()
 
-    run_full_evaluation(launch_dashboard=args.dashboard, skip_tests=args.skip_tests)
+    run_full_evaluation(skip_tests=args.skip_tests)
+

@@ -99,3 +99,13 @@ def test_api_batch_prediction_ranking():
     # Verify sorted descending by urgency_score
     q = data["ranked_queue"]
     assert q[0]["urgency_score"] >= q[1]["urgency_score"]
+
+
+def test_api_etl_trigger():
+    response = client.post("/api/etl_trigger")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["status"] == "ETL_COMPLETED_SUCCESSFULLY"
+    assert "execution_timestamp_utc" in data
+    assert data["records_processed"] > 0
+

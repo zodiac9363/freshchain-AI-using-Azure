@@ -23,7 +23,7 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Enable CORS for Streamlit and external web clients
+# Enable CORS for cloud and web clients
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],

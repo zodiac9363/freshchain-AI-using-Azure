@@ -1,7 +1,7 @@
 # FreshChain AI — Phase 4 Azure Blob Storage Lake Report
 **Storage Architecture Mode**: `Azure_Cloud_Blob_Storage`  
 **Connected to Live Azure**: `True`  
-**Date Generated**: 2026-10-23T11:36:38.432087+00:00  
+**Date Generated**: 2026-10-24T13:34:06.655063+00:00  
 
 ---
 
@@ -20,17 +20,20 @@ FreshChain AI uses a multi-tier cloud data lake layout adhering to the Medallion
 ## 2. Container Inventory & Data Verification
 
 ### Container: `freshchain-raw` (1,843,311 bytes, 2 items)
-- **`fao_raw.csv`**: [Secure URI / SAS Token](https://freshchainstorage10.blob.core.windows.net/freshchain-raw/fao_raw.csv?se=2026-10-24T11%3A36%3A38Z&sp=r&sv=2026-10-06&sr=b&sig=2CMrbjyDH2M9XZCtUQMlVU0XlVvayAJOAV6UIu6DHYM%3D)
-- **`sensor_raw.csv`**: [Secure URI / SAS Token](https://freshchainstorage10.blob.core.windows.net/freshchain-raw/sensor_raw.csv?se=2026-10-24T11%3A36%3A38Z&sp=r&sv=2026-10-06&sr=b&sig=ZK2H92Gdm0MTlo/uBb4zJs7nUzNFFAyHz23BlJz/IAQ%3D)
+- **`fao_raw.csv`**: [Secure URI / SAS Token](https://freshchainstorage10.blob.core.windows.net/freshchain-raw/fao_raw.csv?se=2026-10-25T13%3A34%3A06Z&sp=r&sv=2025-11-05&sr=b&sig=e5NAL9h8f3IfdnvpUpBEjZA/zgmhyh2oYNrL3dgHgSI%3D)
+- **`sensor_raw.csv`**: [Secure URI / SAS Token](https://freshchainstorage10.blob.core.windows.net/freshchain-raw/sensor_raw.csv?se=2026-10-25T13%3A34%3A06Z&sp=r&sv=2025-11-05&sr=b&sig=2PYbXf9o4ZIV4zCbNWVv3iuYWEoH5Tm0SKV1QGIY5Uk%3D)
 
 ### Container: `freshchain-processed` (1,470,295 bytes, 3 items)
-- **`etl_report.json`**: [Secure URI / SAS Token](https://freshchainstorage10.blob.core.windows.net/freshchain-processed/etl_report.json?se=2026-10-24T11%3A36%3A38Z&sp=r&sv=2026-10-06&sr=b&sig=xNzrhoJVF5bwdcv/gZQZmQZ1jJbQVw6iz1Dc06GeRXU%3D)
-- **`fao_cleaned.csv`**: [Secure URI / SAS Token](https://freshchainstorage10.blob.core.windows.net/freshchain-processed/fao_cleaned.csv?se=2026-10-24T11%3A36%3A38Z&sp=r&sv=2026-10-06&sr=b&sig=%2BHoZaLQTpp/yP%2BRBaQeZ52%2B5LCrl21HQjXzB%2BET2N8A%3D)
-- **`sensor_cleaned.csv`**: [Secure URI / SAS Token](https://freshchainstorage10.blob.core.windows.net/freshchain-processed/sensor_cleaned.csv?se=2026-10-24T11%3A36%3A38Z&sp=r&sv=2026-10-06&sr=b&sig=qI1yGSOI60UUTd7zFaqQv6%2BGKoQzQMPIlNJTUfR3abg%3D)
+- **`etl_report.json`**: [Secure URI / SAS Token](https://freshchainstorage10.blob.core.windows.net/freshchain-processed/etl_report.json?se=2026-10-25T13%3A34%3A06Z&sp=r&sv=2025-11-05&sr=b&sig=3XLGYsqL2NE160Er6pLW/KR0M57x1qij%2Bca4HqUojBo%3D)
+- **`fao_cleaned.csv`**: [Secure URI / SAS Token](https://freshchainstorage10.blob.core.windows.net/freshchain-processed/fao_cleaned.csv?se=2026-10-25T13%3A34%3A06Z&sp=r&sv=2025-11-05&sr=b&sig=rj1lLnLnc05tLM9UhMxsJ5E1v7hojxp5bGg7ZjlrUn4%3D)
+- **`sensor_cleaned.csv`**: [Secure URI / SAS Token](https://freshchainstorage10.blob.core.windows.net/freshchain-processed/sensor_cleaned.csv?se=2026-10-25T13%3A34%3A06Z&sp=r&sv=2025-11-05&sr=b&sig=MYl16Tzyttmk9oRvvu9uuacNglHtZR0GFye7nZ2C3Bc%3D)
 
-### Container: `freshchain-analytics` (843,760 bytes, 2 items)
-- **`freshchain_champion_pipeline.joblib`**: [Secure URI / SAS Token](https://freshchainstorage10.blob.core.windows.net/freshchain-analytics/freshchain_champion_pipeline.joblib?se=2026-10-24T11%3A36%3A38Z&sp=r&sv=2026-10-06&sr=b&sig=k8OLo3houb4u9g1FFvPsDKvjks1W/IfEZDAZePjCIDM%3D)
-- **`model_comparison_results.json`**: [Secure URI / SAS Token](https://freshchainstorage10.blob.core.windows.net/freshchain-analytics/model_comparison_results.json?se=2026-10-24T11%3A36%3A38Z&sp=r&sv=2026-10-06&sr=b&sig=xWI/AdH4OuVGoBr146ifH%2BkEJOYeg%2BmWs%2BxO%2BTfVnw8%3D)
+### Container: `freshchain-analytics` (1,162,137 bytes, 5 items)
+- **`figures/confusion_matrix.png`**: [Secure URI / SAS Token](https://freshchainstorage10.blob.core.windows.net/freshchain-analytics/figures/confusion_matrix.png?se=2026-10-25T13%3A34%3A06Z&sp=r&sv=2025-11-05&sr=b&sig=bXSkJLOa6ba21HdUZ9kRdeBxmvpFnUq0KC6X%2BlntcYQ%3D)
+- **`figures/model_comparison.png`**: [Secure URI / SAS Token](https://freshchainstorage10.blob.core.windows.net/freshchain-analytics/figures/model_comparison.png?se=2026-10-25T13%3A34%3A06Z&sp=r&sv=2025-11-05&sr=b&sig=JLAIe5EsYkSFzU/pgLPTfEr/NaG3uh/xyzY7EAvAQ7I%3D)
+- **`figures/roc_curve.png`**: [Secure URI / SAS Token](https://freshchainstorage10.blob.core.windows.net/freshchain-analytics/figures/roc_curve.png?se=2026-10-25T13%3A34%3A06Z&sp=r&sv=2025-11-05&sr=b&sig=X1sAwr8n5/ueEJyx6zcTGCE9kii0H4XTPFewJa8m/UE%3D)
+- **`freshchain_champion_pipeline.joblib`**: [Secure URI / SAS Token](https://freshchainstorage10.blob.core.windows.net/freshchain-analytics/freshchain_champion_pipeline.joblib?se=2026-10-25T13%3A34%3A06Z&sp=r&sv=2025-11-05&sr=b&sig=Jp1ATqRjESTP%2BTKcCztpMMk03IcdD6cHt2Z7lj46KY8%3D)
+- **`model_comparison_results.json`**: [Secure URI / SAS Token](https://freshchainstorage10.blob.core.windows.net/freshchain-analytics/model_comparison_results.json?se=2026-10-25T13%3A34%3A06Z&sp=r&sv=2025-11-05&sr=b&sig=P4wzpDxp%2B1maM0LklYIgWyDmHzvwwiNG4aoDIGVKk6M%3D)
 
 ---
 
